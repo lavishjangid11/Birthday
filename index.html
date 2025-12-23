@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Nikita Jiji! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Screen 1: Countdown -->
+    <div class="screen active" id="screen-countdown">
+        <div class="particles"></div>
+        <div class="content">
+            <h1 class="countdown-title">Counting down to Nikita Jiji's<br>special day 🎂</h1>
+            <p class="subtitle">You mean more to me than words can ever explain 💗</p>
+            <div class="countdown">
+                <div class="time-block">
+                    <span class="time" id="hours">00</span>
+                    <span class="label">HOURS</span>
+                </div>
+                <div class="time-block">
+                    <span class="time" id="minutes">00</span>
+                    <span class="label">MINUTES</span>
+                </div>
+                <div class="time-block">
+                    <span class="time" id="seconds">00</span>
+                    <span class="label">SECONDS</span>
+                </div>
+            </div>
+            <p class="midnight-text">A special celebration awaits you at midnight...✨</p>
+            <p class="magical-text">Something magical is about to unfold</p>
+            <button class="celebrate-btn" onclick="nextScreen(1)">✨ Let's Celebrate</button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Question -->
+    <div class="screen" id="screen-question">
+        <div class="particles"></div>
+        <div class="content">
+            <h1 class="special-title">It's Your Special Day, Yeyey! 🎉</h1>
+            <p class="question-text">Do you want to see what I made??</p>
+            <div class="star-emoji">✨</div>
+            <div class="button-group">
+                <button class="choice-btn yes-btn" onclick="nextScreen(2)">✨ Yes!</button>
+                <button class="choice-btn no-btn" onclick="sayNo()">No</button>
+            </div>
+            <div class="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot active-dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Birthday Text -->
+    <div class="screen" id="screen-birthday">
+        <div class="particles"></div>
+        <div class="content">
+            <h1 class="birthday-big">It's Your Birthday! 🎂</h1>
+            <p class="ready-text">Ready for your surprise! 💜</p>
+            <p class="surprise-text">Something magical is about to unfold</p>
+            <button class="celebrate-btn" onclick="nextScreen(3)">Continue ✨</button>
+        </div>
+    </div>
+
+    <!-- Screen 4: Happy Birthday -->
+    <div class="screen" id="screen-happy">
+        <div class="particles"></div>
+        <div class="bunting"></div>
+        <div class="content">
+            <h1 class="happy-birthday">Happy Birthday<br><span class="name-gradient">Nikita Jiji!</span></h1>
+            <button class="celebrate-btn" onclick="nextScreen(4)">Continue 🎉</button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Celebrate Pills -->
+    <div class="screen" id="screen-celebrate">
+        <div class="particles"></div>
+        <div class="bunting"></div>
+        <div class="balloons-container">
+            <div class="balloon red"></div>
+            <div class="balloon blue"></div>
+            <div class="balloon yellow"></div>
+            <div class="balloon pink"></div>
+        </div>
+        <div class="content">
+            <h1 class="celebrate-title">Let's Celebrate!</h1>
+            <div class="pills-stack">
+                <div class="pill-item pink-pill">Let's Celebrate</div>
+                <div class="pill-item orange-pill">Click the buttons to decorate</div>
+                <div class="pill-item purple-pill">Ready for your surprise!</div>
+                <div class="pill-item yellow-pill">Turn on the lights</div>
+            </div>
+            <button class="celebrate-btn" onclick="nextScreen(5)">Continue ✨</button>
+        </div>
+    </div>
+
+    <!-- Screen 6: Gift Box -->
+    <div class="screen" id="screen-gift">
+        <div class="particles"></div>
+        <div class="content">
+            <h1 class="gift-title">Have a look</h1>
+            <div class="gift-box" id="giftBox" onclick="openGift()">
+                <div class="gift-top"></div>
+                <div class="gift-bottom"></div>
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <button class="gift-btn">✨ Click to open</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 7: Message -->
+    <div class="screen" id="screen-message">
+        <div class="particles"></div>
+        <div class="content">
+            <div class="message-card">
+                <h2 class="message-title">Dear Nikita Jiji ❤️</h2>
+                <div class="message-body">
+                    <p>In just one year, you came into my life like a cousin but stayed like an elder sister, a second mother—never leaving me alone, always caring, protecting, scolding, and loving me; words can't define our bond, but from your sweet, mischievous younger brother Lavish, this heart will always say you are my blessing forever. 🌸</p>
+                </div>
+            </div>
+            <button class="celebrate-btn" onclick="nextScreen(7)">View Our Memories 📸</button>
+        </div>
+    </div>
+
+    <!-- Screen 8: Final Celebration -->
+    <div class="screen" id="screen-final">
+        <div class="particles"></div>
+        <div class="bunting"></div>
+        <div class="balloons-container">
+            <div class="balloon red"></div>
+            <div class="balloon blue"></div>
+            <div class="balloon yellow"></div>
+            <div class="balloon pink"></div>
+        </div>
+        <div class="content">
+            <h1 class="final-title">🎉 Happy Birthday! 🎉</h1>
+            <p class="final-subtitle">Wishing you the most amazing day!</p>
+            <div class="cake-emoji">🎂</div>
+            <button class="celebrate-btn" onclick="restartCelebration()">🔄 Celebrate Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
